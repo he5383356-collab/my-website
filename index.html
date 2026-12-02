@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小胡同学 | 个人主页</title>
-  <meta name="description" content="小胡同学的个人主页 — 研一在读，记录近期动态、课程学习与小项目实践。" />
+  <title>小胡同学 | 研究生生活与记录</title>
+  <meta name="description" content="小胡同学的个人主页 — 研一在读，按时间轴记录研究生生活日常、课程学习与小项目。" />
   <style>
     :root {
       --bg: #ffffff;
@@ -67,7 +67,7 @@
     }
 
     .nav-container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 24px;
       height: 64px;
@@ -139,14 +139,14 @@
 
     /* 主容器 */
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     /* Hero 区域 */
     .hero {
-      padding: 72px 0 56px;
+      padding: 68px 0 52px;
       display: grid;
       grid-template-columns: 1.4fr 0.9fr;
       gap: 40px;
@@ -174,7 +174,7 @@
     }
 
     .hero h1 {
-      font-size: 2.6rem;
+      font-size: 2.55rem;
       line-height: 1.2;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -187,7 +187,7 @@
 
     .hero p {
       color: var(--text-secondary);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 28px;
       max-width: 540px;
     }
@@ -291,9 +291,9 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .section-header h2 {
@@ -306,46 +306,159 @@
       font-size: 0.92rem;
     }
 
-    .update-badge {
-      font-size: 0.82rem;
+    /* 时间轴控制栏 */
+    .timeline-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .month-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-arrow {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .nav-arrow:hover {
+      border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 12px;
+    }
+
+    .scroll-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    /* 横向滑动时间轴容器 */
+    .timeline-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .timeline-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .timeline-track::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
       border-radius: 999px;
-      font-weight: 600;
     }
 
-    /* 近期动态卡片 */
-    .now-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .timeline-track::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
     }
 
-    .now-card {
+    .timeline-track::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .diary-card {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 22px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
     }
 
-    .now-card .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
+    .diary-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .diary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .diary-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--accent);
-      margin-bottom: 10px;
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
     }
 
-    .now-card h3 {
-      font-size: 1.05rem;
+    .diary-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .diary-card h3 {
+      font-size: 1.06rem;
       margin-bottom: 8px;
+      line-height: 1.4;
     }
 
-    .now-card p {
-      font-size: 0.92rem;
+    .diary-card p {
+      font-size: 0.91rem;
       color: var(--text-secondary);
+      line-height: 1.65;
     }
 
     /* 小项目卡片 */
@@ -463,7 +576,7 @@
     }
 
     footer {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 28px 24px 48px;
       text-align: center;
@@ -527,9 +640,11 @@
       .hero h1 {
         font-size: 2.1rem;
       }
-      .now-grid,
       .project-grid {
         grid-template-columns: 1fr;
+      }
+      .diary-card {
+        flex: 0 0 84%;
       }
       .nav-links a {
         display: none;
@@ -545,7 +660,7 @@
         <span>小胡同学</span>
       </a>
       <nav class="nav-links">
-        <a href="#now">近期动态</a>
+        <a href="#diary">研究生日志</a>
         <a href="#projects">小项目</a>
         <a href="#contact">联系方式</a>
         <button class="theme-btn" id="themeToggle" title="切换深浅色模式" aria-label="切换主题">🌙</button>
@@ -563,10 +678,10 @@
         </div>
         <h1>你好，我是<span>小胡同学</span></h1>
         <p>
-          欢迎来到我的个人主页。这里记录着我研究生阶段的学习日常、课程思考与一些随手折腾的小项目。目前正在专注备战期末考试，等考完再来慢慢丰富这里的内容。
+          欢迎来到我的个人主页。这里按时间轴记录着我研究生阶段的每一段日常、课程思考与随手折腾的小项目，留下一份属于自己的成长档案。
         </p>
         <div class="hero-actions">
-          <a href="#now" class="btn-primary">看看近期动态</a>
+          <a href="#diary" class="btn-primary">翻看研究生日志</a>
           <a href="#projects" class="btn-secondary">浏览小项目</a>
         </div>
       </div>
@@ -578,46 +693,36 @@
         <div class="profile-tags">
           <span>线性系统理论</span>
           <span>数值分析</span>
-          <span>个人记录</span>
+          <span>成长日志</span>
         </div>
       </div>
     </section>
 
-    <!-- 近期动态 -->
-    <section id="now">
+    <!-- 研究生生活日志（按日期滑动） -->
+    <section id="diary">
       <div class="section-header">
         <div>
-          <h2>近期动态 (Now)</h2>
-          <p>记录当下正在专注的事情与生活节奏</p>
-        </div>
-        <span class="update-badge">更新于 2026 年 12 月 2 日</span>
-      </div>
-
-      <div class="now-grid">
-        <div class="now-card">
-          <span class="tag">📚 期末攻坚 · 课程一</span>
-          <h3>《线性系统理论》复习</h3>
-          <p>
-            正在系统梳理状态空间表达式、能控性与能观性判据，以及 Lyapunov 稳定性分析与李雅普诺夫方程的常见题型。
-          </p>
-        </div>
-
-        <div class="now-card">
-          <span class="tag">🧮 期末攻坚 · 课程二</span>
-          <h3>《数值分析》复习</h3>
-          <p>
-            重点巩固矩阵三角分解（LU 分解）、向量与矩阵范数估计、迭代法收敛性分析以及插值与数值积分计算。
-          </p>
-        </div>
-
-        <div class="now-card">
-          <span class="tag">☕ 研一生活节奏</span>
-          <h3>保持规律作息与沉淀</h3>
-          <p>
-            白天空余时间泡图书馆刷题整理笔记，晚上留出一点时间放空休息，平稳度过研一第一学期的期末周。
-          </p>
+          <h2>研究生生活日志</h2>
+          <p>按日期记录研一到研三的日常切片，左右滑动或按月份查看</p>
         </div>
       </div>
+
+      <div class="timeline-toolbar">
+        <div class="month-filters" id="monthFilters">
+          <button class="filter-btn active" data-month="all">全部记录</button>
+          <button class="filter-btn" data-month="2026-12">2026年12月</button>
+          <button class="filter-btn" data-month="2026-11">2026年11月</button>
+        </div>
+
+        <div class="slider-controls">
+          <span class="scroll-hint">左右滑动浏览</span>
+          <button class="nav-arrow" id="slideLeft" title="向左滑动" aria-label="向左滑动">←</button>
+          <button class="nav-arrow" id="slideRight" title="向右滑动" aria-label="向右滑动">→</button>
+        </div>
+      </div>
+
+      <!-- 日志卡片容器（由下方脚本自动渲染） -->
+      <div class="timeline-track" id="diaryTrack"></div>
     </section>
 
     <!-- 小项目 -->
@@ -630,15 +735,15 @@
       </div>
 
       <div class="project-grid">
-        <div class="project-card" onclick="openModal('个人主页搭建与部署', '从零开始搭建并上线了属于自己的静态个人网站，使用纯 HTML/CSS/JavaScript 编写，支持深浅色模式切换，并通过 Vercel 托管发布。后续计划把课程笔记和仿真实验整理放上来。')">
+        <div class="project-card" onclick="openModal('个人主页搭建与部署', '从零开始搭建并上线了属于自己的静态个人网站，使用纯 HTML/CSS/JavaScript 编写，支持深浅色模式切换与按日期横向滑动日志轴，通过 GitHub + Vercel 实现自动更新部署。')">
           <div>
             <h3>我的第一个个人网站</h3>
-            <p>使用轻量原生前端技术搭建的个人数字名片，记录研究生阶段的学习动态与日常实践。</p>
+            <p>使用轻量原生前端技术搭建的个人数字名片，按时间轴长期记录研究生阶段的学习动态与日常。</p>
           </div>
           <div class="project-footer">
             <div class="project-tags">
               <span>HTML/CSS</span>
-              <span>Vercel</span>
+              <span>GitHub + Vercel</span>
             </div>
             <span>查看详情 →</span>
           </div>
@@ -698,6 +803,84 @@
   </div>
 
   <script>
+    // ==========================================
+    // 【日常记录数据区】以后每次新增日常，只需按格式在最前面复制添加一条即可
+    // ==========================================
+    const diaryEntries = [
+      {
+        date: "2026.12.02",
+        month: "2026-12",
+        tag: "📚 期末复习",
+        title: "全力冲刺《线性系统理论》与《数值分析》",
+        content: "正式进入研一第一学期期末复习周！这两天在图书馆集中梳理线性系统的能控能观性、Lyapunov 稳定性，以及数值分析里的矩阵 LU 分解与范数估计，稳扎稳打推进度。"
+      },
+      {
+        date: "2026.12.02",
+        month: "2026-12",
+        tag: "🚀 折腾记录",
+        title: "上线了属于自己的个人网站",
+        content: "利用学习间隙从零搭建并部署了这个小站，还配置了 GitHub 自动同步，以后就可以像发朋友圈一样按日期把研究生生活一点点存下来了。"
+      },
+      {
+        date: "2026.11.20",
+        month: "2026-11",
+        tag: "🧮 课程学习",
+        title: "啃下矩阵范数与离散系统稳定性推导",
+        content: "花了几个晚上把向量与矩阵范数的等价性证明、特征值模长判稳准则彻底推导了一遍，手写推导完公式后思路清晰了很多。"
+      },
+      {
+        date: "2026.11.05",
+        month: "2026-11",
+        tag: "☕ 研一日常",
+        title: "逐渐适应研究生的课程与自学节奏",
+        content: "研一前半学期过得飞快，慢慢摸索出了白天上课刷题、晚上整理知识框架和复盘的作息规律，保持耐心继续往前走。"
+      }
+    ];
+
+    // 渲染时间轴卡片
+    const diaryTrack = document.getElementById('diaryTrack');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    function renderDiary(monthFilter = 'all') {
+      const filtered = monthFilter === 'all'
+        ? diaryEntries
+        : diaryEntries.filter(item => item.month === monthFilter);
+
+      diaryTrack.innerHTML = filtered.map(item => `
+        <article class="diary-card">
+          <div>
+            <div class="diary-top">
+              <span class="diary-date">${item.date}</span>
+              <span class="diary-tag">${item.tag}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.content}</p>
+          </div>
+        </article>
+      `).join('');
+      diaryTrack.scrollLeft = 0;
+    }
+
+    renderDiary();
+
+    // 月份筛选交互
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDiary(btn.getAttribute('data-month'));
+      });
+    });
+
+    // 左右按钮滑动控制
+    document.getElementById('slideLeft').addEventListener('click', () => {
+      diaryTrack.scrollBy({ left: -320, behavior: 'smooth' });
+    });
+
+    document.getElementById('slideRight').addEventListener('click', () => {
+      diaryTrack.scrollBy({ left: 320, behavior: 'smooth' });
+    });
+
     // 深浅色主题切换
     const themeToggle = document.getElementById('themeToggle');
     const root = document.documentElement;
